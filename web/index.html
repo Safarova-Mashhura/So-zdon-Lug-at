@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SO'ZDON — Uzbekcha-Inglizcha lug'at</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ivory:#F7F1E4;
+      --ivory-2:#FBF8F0;
+      --cobalt:#1B4E76;
+      --cobalt-2:#123A59;
+      --turquoise:#159C93;
+      --terracotta:#C1531F;
+      --gold:#B8860B;
+      --ink:#232323;
+      --ink-soft:#5B564C;
+      --line:#E4DBC7;
+      --radius:14px;
+      --shadow: 0 1px 2px rgba(35,25,10,0.06), 0 8px 24px -12px rgba(27,78,118,0.18);
+    }
+
+    *{box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+
+    body{
+      margin:0;
+      background:var(--ivory);
+      color:var(--ink);
+      font-family:'Manrope', sans-serif;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    /* --- Triband top rule (woven-edge motif) --- */
+    .triband{
+      height:5px;
+      display:flex;
+    }
+    .triband span{flex:1;}
+    .triband span:nth-child(1){background:var(--cobalt);}
+    .triband span:nth-child(2){background:var(--turquoise);}
+    .triband span:nth-child(3){background:var(--terracotta);}
+
+    .wrap{
+      max-width:760px;
+      margin:0 auto;
+      padding:56px 24px 80px;
+    }
+
+    /* --- Header --- */
+    header{
+      text-align:center;
+      margin-bottom:8px;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      font-size:12.5px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color:var(--gold);
+      font-weight:600;
+      margin-bottom:18px;
+      opacity:0;
+      animation: fade-up .6s ease-out .05s forwards;
+    }
+    .eyebrow .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);}
+
+    h1{
+      font-family:'Fraunces', serif;
+      font-optical-sizing:auto;
+      font-weight:600;
+      font-size:clamp(40px, 8vw, 60px);
+      letter-spacing:.02em;
+      color:var(--cobalt);
+      margin:0 0 14px;
+      opacity:0;
+      animation: fade-up .7s ease-out .12s forwards;
+    }
+
+    .sub{
+      font-size:16px;
+      color:var(--ink-soft);
+      max-width:440px;
+      margin:0 auto;
+      line-height:1.55;
+      opacity:0;
+      animation: fade-up .7s ease-out .2s forwards;
+    }
+    .sub strong{color:var(--ink);font-weight:700;}
+
+    @keyframes fade-up{
+      from{opacity:0; transform:translateY(8px);}
+      to{opacity:1; transform:translateY(0);}
+    }
+
+    /* --- Signature girih divider --- */
+    .girih{
+      width:100%;
+      height:20px;
+      margin:34px 0 38px;
+      opacity:0;
+      animation: fade-up .8s ease-out .3s forwards;
+    }
+
+    /* --- Search card --- */
+    .card{
+      background:var(--ivory-2);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:22px;
+      opacity:0;
+      animation: fade-up .7s ease-out .38s forwards;
+    }
+
+    .toggle{
+      display:inline-flex;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:3px;
+      margin-bottom:14px;
+    }
+    .toggle button{
+      border:none;
+      background:transparent;
+      font-family:'JetBrains Mono', monospace;
+      font-size:13px;
+      font-weight:600;
+      letter-spacing:.02em;
+      padding:8px 16px;
+      border-radius:999px;
+      color:var(--ink-soft);
+      cursor:pointer;
+      transition:background .2s ease, color .2s ease;
+    }
+    .toggle button.active{
+      background:var(--cobalt);
+      color:#fff;
+    }
+
+    .search-row{
+      display:flex;
+      gap:10px;
+    }
+
+    .search-row input{
+      flex:1;
+      font-family:'JetBrains Mono', monospace;
+      font-size:17px;
+      padding:14px 16px;
+      border-radius:10px;
+      border:1.5px solid var(--line);
+      background:#fff;
+      color:var(--ink);
+      outline:none;
+      transition:border-color .15s ease, box-shadow .15s ease;
+    }
+    .search-row input:focus{
+      border-color:var(--cobalt);
+      box-shadow:0 0 0 3px rgba(27,78,118,0.12);
+    }
+
+    .search-row button{
+      font-family:'Manrope', sans-serif;
+      font-weight:700;
+      font-size:14.5px;
+      padding:0 22px;
+      border-radius:10px;
+      border:none;
+      background:var(--terracotta);
+      color:#fff;
+      cursor:pointer;
+      transition:filter .15s ease, transform .15s ease;
+    }
+    .search-row button:hover{filter:brightness(1.08); transform:translateY(-1px);}
+    .search-row button:active{transform:translateY(0);}
+
+    /* --- Results --- */
+    #results{margin-top:26px;}
+
+    .result-hero{
+      display:flex;
+      align-items:baseline;
+      gap:14px;
+      flex-wrap:wrap;
+      background:#fff;
+      border:1px solid var(--line);
+      border-left:4px solid var(--turquoise);
+      border-radius:10px;
+      padding:20px 22px;
+      animation: fade-up .35s ease-out forwards;
+    }
+    .result-hero .from{
+      font-family:'JetBrains Mono', monospace;
+      font-size:22px;
+      font-weight:600;
+      color:var(--cobalt);
+    }
+    .result-hero .arrow{color:var(--ink-soft); font-size:18px;}
+    .result-hero .to{
+      font-family:'JetBrains Mono', monospace;
+      font-size:22px;
+      font-weight:600;
+      color:var(--terracotta);
+    }
+
+    .empty-state{
+      text-align:center;
+      padding:28px 16px;
+      color:var(--ink-soft);
+      font-size:14.5px;
+      border:1px dashed var(--line);
+      border-radius:10px;
+      animation: fade-up .35s ease-out forwards;
+    }
+    .empty-state b{color:var(--ink); font-weight:700;}
+
+    .status-line{
+      text-align:center;
+      color:var(--ink-soft);
+      font-size:13px;
+      margin-top:6px;
+    }
+
+    /* --- Browse section --- */
+    .browse{
+      margin-top:56px;
+    }
+    .browse h2{
+      font-family:'Fraunces', serif;
+      font-weight:600;
+      font-size:19px;
+      color:var(--ink);
+      margin:0 0 14px;
+      text-align:center;
+    }
+    .letters{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      justify-content:center;
+      margin-bottom:20px;
+    }
+    .letters button{
+      font-family:'JetBrains Mono', monospace;
+      font-size:13px;
+      font-weight:600;
+      width:34px;
+      height:34px;
+      border-radius:8px;
+      border:1px solid var(--line);
+      background:#fff;
+      color:var(--ink-soft);
+      cursor:pointer;
+      transition:all .15s ease;
+    }
+    .letters button:hover{border-color:var(--cobalt); color:var(--cobalt);}
+    .letters button.active{
+      background:var(--cobalt);
+      border-color:var(--cobalt);
+      color:#fff;
+    }
+    .letters button.all-btn{
+      width:auto;
+      padding:0 14px;
+      font-weight:700;
+      border-color:var(--terracotta);
+      color:var(--terracotta);
+    }
+    .letters button.all-btn.active{
+      background:var(--terracotta);
+      border-color:var(--terracotta);
+      color:#fff;
+    }
+
+    .word-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill, minmax(190px, 1fr));
+      gap:10px;
+    }
+    .word-tile{
+      background:#fff;
+      border:1px solid var(--line);
+      border-left:3px solid var(--cobalt);
+      border-radius:8px;
+      padding:12px 14px;
+    }
+    .word-tile:nth-child(3n+2){border-left-color:var(--turquoise);}
+    .word-tile:nth-child(3n+3){border-left-color:var(--terracotta);}
+    .word-tile .k{
+      font-family:'JetBrains Mono', monospace;
+      font-weight:600;
+      font-size:14.5px;
+      color:var(--ink);
+      display:block;
+    }
+    .word-tile .v{
+      font-family:'JetBrains Mono', monospace;
+      font-size:13px;
+      color:var(--ink-soft);
+      display:block;
+      margin-top:2px;
+    }
+
+    footer{
+      text-align:center;
+      margin-top:70px;
+      color:var(--ink-soft);
+      font-size:12.5px;
+      letter-spacing:.02em;
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      *{animation:none !important; transition:none !important;}
+    }
+
+    @media (max-width:480px){
+      .wrap{padding:40px 16px 60px;}
+      .search-row{flex-direction:column;}
+      .search-row button{padding:13px;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="triband"><span></span><span></span><span></span></div>
+
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow"><span class="dot"></span>Raqamli lug'at<span class="dot"></span></div>
+    <h1>SO'ZDON</h1>
+    <p class="sub">So'zlaringiz uchun kalit. <strong id="wordCount">so'zlar</strong> to'plamidan izlang — o'zbekchadan inglizchaga, yoki aksincha.</p>
+  </header>
+
+  <svg class="girih" viewBox="0 0 480 20" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="girihPattern" width="40" height="20" patternUnits="userSpaceOnUse">
+        <polygon points="20,2 26,10 20,18 14,10" fill="#1B4E76" opacity="0.85"/>
+        <circle cx="0" cy="10" r="2.2" fill="#159C93"/>
+        <circle cx="40" cy="10" r="2.2" fill="#159C93"/>
+        <circle cx="20" cy="10" r="1.6" fill="#C1531F"/>
+      </pattern>
+    </defs>
+    <rect width="480" height="20" fill="url(#girihPattern)"/>
+  </svg>
+
+  <div class="card">
+    <div class="toggle" role="tablist">
+      <button id="btnUz" class="active" onclick="setLang('uz')">UZ → EN</button>
+      <button id="btnEn" onclick="setLang('en')">EN → UZ</button>
+    </div>
+
+    <div class="search-row">
+      <input id="searchInput" type="text" placeholder="so'z kiriting..." autocomplete="off">
+      <button onclick="doSearch()">Qidirish</button>
+    </div>
+
+    <div id="results"></div>
+  </div>
+
+  <div class="browse">
+    <h2>Harflar bo'yicha ko'rish</h2>
+    <div class="letters" id="letters"></div>
+    <div class="word-grid" id="wordGrid"></div>
+  </div>
+
+  <footer>SO'ZDON &middot; Java backend orqali ishlaydi</footer>
+
+</div>
+
+<script>
+  const API_BASE = ""; // Java HttpServer shu HTML faylni ham xizmat qilsa, bo'sh qoldiring
+  let currentLang = "uz";
+
+  const ALPHABET = ["Hammasi", ..."A B D E F G G' H I J K L M N O O' P Q R S T U V X Y Z".split(" ")];
+
+  function setLang(lang){
+    currentLang = lang;
+    document.getElementById("btnUz").classList.toggle("active", lang === "uz");
+    document.getElementById("btnEn").classList.toggle("active", lang === "en");
+    document.getElementById("searchInput").placeholder =
+      lang === "uz" ? "o'zbekcha so'z kiriting..." : "type an english word...";
+    document.getElementById("results").innerHTML = "";
+  }
+
+  function debounce(fn, delay){
+    let t;
+    return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), delay); };
+  }
+
+  async function doSearch(){
+    const word = document.getElementById("searchInput").value.trim();
+    const results = document.getElementById("results");
+    if(!word){ results.innerHTML = ""; return; }
+
+    results.innerHTML = `<div class="status-line">qidirilmoqda...</div>`;
+
+    try{
+      const res = await fetch(`${API_BASE}/api/translate?word=${encodeURIComponent(word)}&lang=${currentLang}`);
+      if(!res.ok) throw new Error("backend javob bermadi");
+      const data = await res.json();
+
+      if(data.found){
+        const from = currentLang === "uz" ? data.key : data.key; // key = uzbek, value = english (always)
+        results.innerHTML = `
+          <div class="result-hero">
+            <span class="from">${escapeHtml(currentLang === 'uz' ? word : data.key)}</span>
+            <span class="arrow">&#8594;</span>
+            <span class="to">${escapeHtml(currentLang === 'uz' ? data.value : word)}</span>
+          </div>`;
+      } else {
+        results.innerHTML = `
+          <div class="empty-state">
+            <b>"${escapeHtml(word)}"</b> lug'atda topilmadi.<br>
+            Pastdan harflar bo'yicha ko'rib chiqing.
+          </div>`;
+      }
+    } catch(err){
+      results.innerHTML = `
+        <div class="empty-state">
+          Backend bilan bog'lanib bo'lmadi.<br>
+          <b>/api/translate</b> endpointi hali ishga tushirilmagan bo'lishi mumkin.
+        </div>`;
+    }
+  }
+
+  document.getElementById("searchInput").addEventListener("input", debounce(doSearch, 350));
+  document.getElementById("searchInput").addEventListener("keydown", e => {
+    if(e.key === "Enter") doSearch();
+  });
+
+  function escapeHtml(s){
+    return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+
+  // --- Harflar bo'yicha ko'rish ---
+  const lettersEl = document.getElementById("letters");
+  ALPHABET.forEach(letter => {
+    const btn = document.createElement("button");
+    btn.textContent = letter;
+    if (letter === "Hammasi") btn.classList.add("all-btn");
+    btn.onclick = () => loadLetter(letter, btn);
+    lettersEl.appendChild(btn);
+  });
+
+  async function loadLetter(letter, btnEl){
+    document.querySelectorAll(".letters button").forEach(b => b.classList.remove("active"));
+    btnEl.classList.add("active");
+
+    const grid = document.getElementById("wordGrid");
+    grid.innerHTML = `<div class="status-line">yuklanmoqda...</div>`;
+
+    const query = letter === "Hammasi" ? "" : `?letter=${encodeURIComponent(letter)}`;
+
+    try{
+      const res = await fetch(`${API_BASE}/api/words${query}`);
+      if(!res.ok) throw new Error();
+      const items = await res.json();
+
+      if(!items.length){
+        grid.innerHTML = `<div class="empty-state">"<b>${letter}</b>" harfi bilan boshlanadigan so'z topilmadi.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(it => `
+        <div class="word-tile">
+          <span class="k">${escapeHtml(it.key)}</span>
+          <span class="v">${escapeHtml(it.value)}</span>
+        </div>`).join("");
+    } catch(err){
+      grid.innerHTML = `<div class="empty-state">Backend bilan bog'lanib bo'lmadi.<br><b>/api/words</b> endpointi hali tayyor emas.</div>`;
+    }
+  }
+
+  // --- Umumiy so'zlar sonini yuklash (agar backend tayyor bo'lsa) ---
+  (async () => {
+    try{
+      const res = await fetch(`${API_BASE}/api/stats`);
+      if(!res.ok) throw new Error();
+      const data = await res.json();
+      document.getElementById("wordCount").textContent = `${data.count} so'z`;
+    } catch(err){
+      document.getElementById("wordCount").textContent = "keng";
+    }
+  })();
+</script>
+
+</body>
+</html>
